@@ -421,31 +421,36 @@
         <p>املأ المعلومات وسنتصل بك لتأكيد الطلب — الدفع عند الاستلام</p>
       </div>
     </div>
-    <form class="order-form" id="orderForm" novalidate>
-      <label>المنتج المطلوب
-        <input type="text" id="oProduct" placeholder="اختر المنتج من الصفحة">
+    <form class="order-form" id="orderForm" action="https://formsubmit.co/mohamrani2006@gmail.com" method="POST" novalidate>
+      <input type="hidden" name="_subject" id="oSubject" value="طلب جديد من موقع VANESSIA">
+      <input type="hidden" name="_next" value="https://mohamrani2006-design.github.io/vanessia-shop/thanks.html">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="السعر التقديري" id="oPriceField" value="">
+      <label>المنتج المطلوب *
+        <input type="text" id="oProduct" name="المنتج" required placeholder="اختر المنتج من الصفحة">
       </label>
       <div class="row2">
         <label>الاسم الكامل *
-          <input type="text" id="oName" required placeholder="مثال: أحمد بن علي">
+          <input type="text" id="oName" name="الاسم" required placeholder="مثال: أحمد بن علي">
         </label>
         <label>رقم هاتفك *
-          <input type="tel" id="oPhone" required inputmode="tel" placeholder="05 / 06 / 07 ...">
+          <input type="tel" id="oPhone" name="الهاتف" required inputmode="tel" placeholder="05 / 06 / 07 ...">
         </label>
       </div>
       <div class="row2">
         <label>الولاية *
-          <input type="text" id="oWilaya" required placeholder="مثال: الجزائر">
+          <input type="text" id="oWilaya" name="الولاية" required placeholder="مثال: الجزائر">
         </label>
         <label>الكمية
-          <input type="number" id="oQty" min="1" value="1">
+          <input type="number" id="oQty" name="الكمية" min="1" value="1">
         </label>
       </div>
       <label>العنوان الكامل *
-        <textarea id="oAddress" rows="2" required placeholder="الحي، الشارع، رقم المنزل..."></textarea>
+        <textarea id="oAddress" name="العنوان" rows="2" required placeholder="الحي، الشارع، رقم المنزل..."></textarea>
       </label>
       <label>ملاحظات إضافية (اختياري)
-        <textarea id="oNotes" rows="2" placeholder="أي تفاصيل تود إضافتها"></textarea>
+        <textarea id="oNotes" name="ملاحظات" rows="2" placeholder="أي تفاصيل تود إضافتها"></textarea>
       </label>
       <div class="o-total">السعر الإجمالي التقديري: <b id="oPrice">—</b></div>
       <button type="submit" class="btn btn-primary o-submit" id="oSubmit">✅ إرسال الطلب</button>
@@ -651,7 +656,6 @@
 
   /* ---------- order form ---------- */
   const orderOverlay = el('orderOverlay');
-  const ORDER_EMAIL = 'mohamrani2006@gmail.com';
   function orderStatus(msg, cls) { const s = el('oStatus'); s.textContent = msg; s.className = 'o-status ' + (cls || ''); }
 
   function openOrder(id) {
@@ -662,6 +666,7 @@
     el('oPrice').textContent = p && p.price > 0
       ? money(p.price) + ' د.ج' + (p.sale && p.old > p.price ? '  (بدلاً من ' + money(p.old) + ' د.ج)' : '')
       : 'يُحدَّد عند التأكيد';
+    el('oPriceField').value = el('oPrice').textContent;
     orderStatus('');
     const btn = el('oSubmit');
     btn.disabled = false; btn.textContent = '✅ إرسال الطلب';
@@ -672,47 +677,18 @@
 
   el('orderClose').addEventListener('click', closeOrder);
 
-  el('orderForm').addEventListener('submit', async e => {
-    e.preventDefault();
+  el('orderForm').addEventListener('submit', e => {
     const v = id => el(id).value.trim();
     if (!v('oProduct') || !v('oName') || !v('oPhone') || !v('oWilaya') || !v('oAddress')) {
       orderStatus('⚠️ يرجى ملء جميع الحقول المطلوبة (المعلومات بعلامة * )', 'err');
+      e.preventDefault();
       return;
     }
+    el('oSubject').value = '🛒 طلب جديد — ' + v('oProduct');
     const btn = el('oSubmit');
-    btn.disabled = true; btn.textContent = '⏳ جارٍ إرسال الطلب...';
-    orderStatus('');
-    const payload = {
-      _subject: '🛒 طلب جديد من موقع VANESSIA — ' + v('oProduct'),
-      المنتج: v('oProduct'),
-      الاسم: v('oName'),
-      الهاتف: v('oPhone'),
-      الولاية: v('oWilaya'),
-      العنوان: v('oAddress'),
-      الكمية: v('oQty') || '1',
-      'السعر التقديري': el('oPrice').textContent,
-      ملاحظات: v('oNotes') || '-'
-    };
-    try {
-      const r = await fetch('https://formsubmit.co/ajax/' + ORDER_EMAIL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const j = await r.json();
-      if (j.success === 'true' || j.success === true) {
-        el('orderForm').innerHTML =
-          '<div class="o-done"><div class="big">✅</div><h3>تم إرسال طلبك بنجاح!</h3>' +
-          '<p>وصلنا طلبك: <b>' + v('oProduct').replace(/</g, '&lt;') + '</b><br>' +
-          'سنتصل بك على رقمك قريباً لتأكيد الطلب — الدفع عند الاستلام.</p></div>';
-        setTimeout(closeOrder, 4000);
-        return;
-      }
-      throw new Error(j.message || 'send failed');
-    } catch (err) {
-      orderStatus('⚠️ تعذر الإرسال، جرّب مرة أخرى بعد قليل', 'err');
-      btn.disabled = false; btn.textContent = '✅ إرسال الطلب';
-    }
+    btn.disabled = true;
+    btn.textContent = '⏳ جارٍ إرسال الطلب...';
+    orderStatus('يرجى الانتظار لحظات...', 'ok');
   });
 
   document.addEventListener('click', e => {
