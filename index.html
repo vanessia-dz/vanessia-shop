@@ -661,7 +661,8 @@
 
   let orderProduct = null;
   function openOrder(id) {
-    const p = (id && id !== 'hero') ? DATA.find(x => x.id === id) : null;
+    const pid = Number(id);
+    const p = (id && id !== 'hero' && isFinite(pid)) ? DATA.find(x => x.id === pid) : null;
     orderProduct = p || null;
     el('orderForm').reset();
     el('oProduct').value = p ? p.name : '';
