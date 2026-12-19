@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANESSIA | كل الأجهزة الكهرومنزلية بأسعار الجملة</title>
+<meta name="description" content="متجر VANESSIA لعرض جميع الأجهزة الكهرومنزلية وأجهزة المطبخ مع الأسعار والصور — الدفع عند الاستلام في كل ولايات الجزائر.">
+<!-- خط النظام: يعمل دون إنترنت ويظهر العربية بشكل ممتاز -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e6eaf2;
+    --brand: #1d4ed8;
+    --brand2: #0ea5e9;
+    --accent: #f59e0b;
+    --danger: #ef4444;
+    --ok: #10b981;
+    --shadow: 0 10px 30px -18px rgba(15, 23, 42, .45);
+    --radius: 18px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  button, input, select { font-family: inherit; }
+
+  .wrap { width: min(1240px, 92vw); margin-inline: auto; }
+
+  /* ---------- top strip ---------- */
+  .strip {
+    background: linear-gradient(90deg, #0b1226, #12234d 55%, #0b1226);
+    color: #cfdcf7; font-size: .82rem; padding: 8px 0;
+  }
+  .strip .wrap { display: flex; gap: 18px; justify-content: space-between; flex-wrap: wrap; }
+  .strip b { color: #fff; }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .head { display: flex; align-items: center; gap: 18px; padding: 14px 0; }
+
+  .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .logo .mark {
+    width: 42px; height: 42px; border-radius: 13px;
+    background: linear-gradient(135deg, var(--brand), var(--brand2));
+    color: #fff; display: grid; place-items: center;
+    font-weight: 800; font-size: 1.25rem; box-shadow: var(--shadow);
+  }
+  .logo .txt { line-height: 1.15; }
+  .logo .txt b { font-size: 1.15rem; letter-spacing: .5px; }
+  .logo .txt span { display: block; font-size: .72rem; color: var(--muted); }
+
+  .search {
+    flex: 1; position: relative; max-width: 560px;
+  }
+  .search input {
+    width: 100%; padding: 12px 44px 12px 16px;
+    border: 1.5px solid var(--line); border-radius: 999px;
+    background: #f7f9fd; font-size: .95rem; outline: none;
+    transition: .2s;
+  }
+  .search input:focus { border-color: var(--brand); background: #fff; box-shadow: 0 0 0 4px rgba(29,78,216,.1); }
+  .search .icon { position: absolute; inset-inline-start: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+  .head .call {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    background: var(--ink); color: #fff; padding: 11px 18px;
+    border-radius: 999px; font-weight: 700; font-size: .88rem;
+    transition: .2s;
+  }
+  .head .call:hover { background: var(--brand); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    margin-top: 26px;
+    background:
+      radial-gradient(700px 300px at 90% 0%, rgba(14,165,233,.35), transparent 60%),
+      radial-gradient(600px 320px at 5% 110%, rgba(245,158,11,.28), transparent 60%),
+      linear-gradient(120deg, #0b1226, #16295c);
+    color: #fff; border-radius: 28px; padding: clamp(26px, 5vw, 54px);
+    position: relative; overflow: hidden;
+  }
+  .hero h1 { font-size: clamp(1.55rem, 4.2vw, 2.7rem); font-weight: 800; line-height: 1.35; }
+  .hero h1 em { font-style: normal; color: #fbbf24; }
+  .hero p { color: #c7d5f5; margin-top: 12px; font-size: clamp(.92rem, 2.3vw, 1.08rem); max-width: 640px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+    padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: .92rem;
+    border: none; cursor: pointer; transition: .2s;
+  }
+  .btn-primary { background: linear-gradient(135deg, #f59e0b, #f97316); color: #1a1206; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(245,158,11,.9); }
+  .btn-ghost { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.28); }
+  .btn-ghost:hover { background: rgba(255,255,255,.22); }
+
+  .stats { display: flex; gap: clamp(14px, 3vw, 34px); margin-top: 28px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: clamp(1.2rem, 3vw, 1.7rem); color: #fbbf24; }
+  .stat span { font-size: .8rem; color: #b9c8ee; }
+
+  /* ---------- features ---------- */
+  .features { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); margin-top: 22px; }
+  @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  .feat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; display: flex; gap: 12px; align-items: center; box-shadow: var(--shadow);
+  }
+  .feat .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.25rem; background: #eef4ff; flex-shrink: 0; }
+  .feat b { font-size: .92rem; display: block; }
+  .feat span { font-size: .76rem; color: var(--muted); }
+
+  /* ---------- toolbar ---------- */
+  .toolbar { margin-top: 30px; display: flex; flex-direction: column; gap: 14px; }
+  .cats { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .chip {
+    flex-shrink: 0; padding: 9px 18px; border-radius: 999px; cursor: pointer;
+    background: var(--surface); border: 1.5px solid var(--line);
+    font-size: .87rem; font-weight: 700; color: #334155; transition: .18s; white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--brand); color: var(--brand); }
+  .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 10px 20px -14px var(--brand); }
+  .chip .n { opacity: .7; font-weight: 500; font-size: .76rem; }
+
+  .subbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .count { font-size: .9rem; color: var(--muted); }
+  .count b { color: var(--ink); }
+  .sorts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sorts select {
+    padding: 9px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--surface); font-size: .85rem; font-weight: 600; color: var(--ink); outline: none; cursor: pointer;
+  }
+
+  /* ---------- grid ---------- */
+  .grid {
+    display: grid; gap: 18px; margin-top: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: .22s; position: relative;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 22px 40px -26px rgba(15,23,42,.6); border-color: #d5ddef; }
+
+  .thumb { position: relative; aspect-ratio: 1/1; background: #eef1f7; cursor: pointer; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: .35s; }
+  .card:hover .thumb img { transform: scale(1.06); }
+
+  .badge {
+    position: absolute; top: 10px; inset-inline-start: 10px;
+    background: var(--danger); color: #fff; font-size: .74rem; font-weight: 800;
+    padding: 5px 11px; border-radius: 999px; box-shadow: var(--shadow);
+  }
+  .badge.new { background: linear-gradient(135deg, #10b981, #0ea5e9); }
+  .cat-tag {
+    position: absolute; top: 10px; inset-inline-end: 10px;
+    background: rgba(15,23,42,.78); color: #fff; font-size: .7rem; font-weight: 600;
+    padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(4px);
+    max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  .body { padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .name { font-size: .93rem; font-weight: 700; line-height: 1.5; min-height: 2.7em;
+          display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .name:hover { color: var(--brand); }
+
+  .prices { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+  .now { font-size: 1.12rem; font-weight: 800; color: var(--ink); }
+  .now small { font-size: .72rem; font-weight: 700; color: var(--muted); }
+  .was { font-size: .82rem; color: #94a3b8; text-decoration: line-through; }
+
+  .actions { display: flex; gap: 8px; margin-top: auto; }
+  .actions a, .actions button {
+    flex: 1; padding: 10px 8px; border-radius: 12px; font-size: .82rem; font-weight: 700;
+    text-align: center; cursor: pointer; border: none; transition: .18s;
+  }
+  .a-view { background: #eef4ff; color: var(--brand); }
+  .a-view:hover { background: #dce8ff; }
+  .a-buy { background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .a-buy:hover { background: var(--brand); }
+
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .empty .big { font-size: 3rem; margin-bottom: 10px; }
+
+  .more { display: flex; justify-content: center; margin-top: 26px; }
+  .more button {
+    padding: 13px 34px; border-radius: 999px; border: 1.5px solid var(--ink);
+    background: var(--surface); font-weight: 800; font-size: .92rem; cursor: pointer; transition: .2s;
+  }
+  .more button:hover { background: var(--ink); color: #fff; }
+
+  /* ---------- modal ---------- */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(8,12,26,.72); z-index: 90;
+    display: none; align-items: center; justify-content: center; padding: 18px;
+    backdrop-filter: blur(5px);
+  }
+  .overlay.on { display: flex; animation: fade .2s ease; }
+  @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+
+  .modal {
+    background: var(--surface); border-radius: 24px; width: min(940px, 100%);
+    max-height: 92vh; overflow: auto; position: relative;
+    display: grid; grid-template-columns: 1fr 1fr; animation: pop .25s ease;
+  }
+  @keyframes pop { from { transform: scale(.96); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+  @media (max-width: 780px) { .modal { grid-template-columns: 1fr; } }
+
+  .m-close {
+    position: absolute; top: 12px; inset-inline-end: 12px; z-index: 5;
+    width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(15,23,42,.8); color: #fff; font-size: 1.1rem;
+  }
+  .m-close:hover { background: var(--danger); }
+
+  .m-gallery { background: #eef1f7; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .m-main { aspect-ratio: 1/1; border-radius: 16px; overflow: hidden; background: #fff; }
+  .m-main img { width: 100%; height: 100%; object-fit: contain; }
+  .m-thumbs { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 4px; }
+  .m-thumbs img {
+    width: 62px; height: 62px; border-radius: 10px; object-fit: cover; cursor: pointer;
+    border: 2px solid transparent; flex-shrink: 0; background: #fff;
+  }
+  .m-thumbs img.on { border-color: var(--brand); }
+
+  .m-info { padding: clamp(20px, 4vw, 32px); display: flex; flex-direction: column; gap: 13px; }
+  .m-cats { display: flex; gap: 7px; flex-wrap: wrap; }
+  .m-cats span { background: #eef4ff; color: var(--brand); font-size: .74rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; }
+  .m-info h2 { font-size: clamp(1.1rem, 3vw, 1.5rem); line-height: 1.5; }
+  .m-price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .m-price .now { font-size: 1.9rem; color: var(--brand); }
+  .m-price .was { font-size: 1rem; }
+  .save { background: #fee2e2; color: var(--danger); font-size: .78rem; font-weight: 800; padding: 5px 11px; border-radius: 999px; }
+  .m-desc { font-size: .9rem; color: #475569; line-height: 1.9; background: #f7f9fd; border: 1px solid var(--line); padding: 14px 16px; border-radius: 14px; }
+  .m-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .m-actions .btn { flex: 1; min-width: 150px; }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover { background: var(--brand); }
+  .btn-line { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-line:hover { border-color: var(--ink); }
+  .note { font-size: .78rem; color: var(--muted); display: flex; gap: 7px; align-items: center; }
+
+  /* ---------- footer ---------- */
+  footer { margin-top: 60px; background: #0b1226; color: #b9c8ee; padding: 42px 0 26px; }
+  .f-grid { display: grid; gap: 26px; grid-template-columns: 1.4fr 1fr 1fr; }
+  @media (max-width: 780px) { .f-grid { grid-template-columns: 1fr; } }
+  footer h4 { color: #fff; font-size: 1rem; margin-bottom: 12px; }
+  footer p, footer li { font-size: .87rem; line-height: 2; list-style: none; }
+  footer a:hover { color: #fbbf24; }
+  .f-bottom { border-top: 1px solid rgba(255,255,255,.12); margin-top: 26px; padding-top: 18px; font-size: .8rem; text-align: center; color: #8fa2cf; }
+
+  .to-top {
+    position: fixed; bottom: 22px; inset-inline-start: 22px; z-index: 50;
+    width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--brand); color: #fff; font-size: 1.15rem; box-shadow: var(--shadow);
+    display: none;
+  }
+  .to-top.on { display: block; }
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <div class="wrap">
+    <span>🚚 <b>توصيل لجميع ولايات الجزائر</b> — الدفع عند الاستلام</span>
+    <span>📍 مركز المتجر: <b>الجزائر العاصمة</b></span>
+    <span>🕒 من السبت إلى الخميس: 09:00 — 18:00</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top">
+      <div class="mark">V</div>
+      <div class="txt"><b>VANESSIA</b><span>الأجهزة الكهرومنزلية</span></div>
+    </a>
+    <div class="search">
+      <span class="icon">🔍</span>
+      <input id="q" type="search" placeholder="ابحث عن ثلاجة، غسالة، تلفاز، ميكروويف…" autocomplete="off">
+    </div>
+    <a class="call" href="#catalog">🛒 كل المنتجات</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <section class="hero">
+    <h1>كل الأجهزة الكهرومنزلية <em>بسعر الجملة</em>، في مكان واحد</h1>
+    <p>أكثر من <b id="heroCount">353</b> جهاز كهرومنزلي أصلي بجودة عالية: الثلاجات، الغسالات، التلفازات، أجهزة التبريد والتكييف، وأجهزة المطبخ — بأسعار محدَّثة مباشرة من متجر Vanessia، <b>والمنتجات المضافة حديثاً تظهر أولاً</b>.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#catalog">🛒 تصفّح المنتجات</a>
+      <a class="btn btn-ghost" href="https://vanessia.shop/" target="_blank" rel="noopener">زيارة المتجر الأصلي ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stTotal">353</b><span>جهاز كهرومنزلي</span></div>
+      <div class="stat"><b id="stNew">0</b><span>وصل حديثاً</span></div>
+      <div class="stat"><b id="stSale">0</b><span>عرض وتخفيض</span></div>
+      <div class="stat"><b>0 دج</b><span>تكاليف البدء</span></div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feat"><div class="ic">💵</div><div><b>الدفع عند الاستلام</b><span>لا تدفع أي شيء مسبقًا</span></div></div>
+    <div class="feat"><div class="ic">🚚</div><div><b>توصيل لكل الولاية</b><span>شحن سريع لباب المنزل</span></div></div>
+    <div class="feat"><div class="ic">✅</div><div><b>منتجات أصلية</b><span>ضمان حسب نوع الجهاز</span></div></div>
+    <div class="feat"><div class="ic">📍</div><div><b>مركزنا في العاصمة</b><span>الجزائر العاصمة — توصيل لكل الولايات</span></div></div>
+  </section>
+
+  <section class="toolbar" id="catalog">
+    <div class="cats" id="cats"></div>
+    <div class="subbar">
+      <div class="count">عرض <b id="shown">0</b> من أصل <b id="total">0</b> منتج</div>
+      <div class="sorts">
+        <select id="sort">
+          <option value="default">الترتيب: الأحدث</option>
+          <option value="low">السعر: من الأقل إلى الأعلى</option>
+          <option value="high">السعر: من الأعلى إلى الأقل</option>
+          <option value="save">أكبر تخفيض</option>
+          <option value="az">الاسم: أ → ي</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">
+      <div class="big">🔎</div>
+      <b>لا توجد نتائج مطابقة</b>
+      <p>جرّب كلمة بحث أخرى أو اختر تصنيفًا مختلفًا</p>
+    </div>
+    <div class="more"><button id="moreBtn">عرض المزيد من المنتجات ⬇</button></div>
+  </section>
+
+</main>
+
+<!-- modal -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="m-close" id="closeBtn" aria-label="إغلاق">✕</button>
+    <div class="m-gallery">
+      <div class="m-main"><img id="mImg" alt=""></div>
+      <div class="m-thumbs" id="mThumbs"></div>
+    </div>
+    <div class="m-info">
+      <div class="m-cats" id="mCats"></div>
+      <h2 id="mName"></h2>
+      <div class="m-price">
+        <span class="now" id="mPrice"></span>
+        <span class="was" id="mOld"></span>
+        <span class="save" id="mSave"></span>
+      </div>
+      <div class="m-desc" id="mDesc"></div>
+      <div class="m-actions">
+        <a class="btn btn-primary" id="mBuy" href="#" target="_blank" rel="noopener">🛒 اطلب الآن من Vanessia</a>
+      </div>
+      <div class="note">ℹ️ السعر والصورة مأخوذان من متجر Vanessia — مركزنا في الجزائر العاصمة.</div>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" aria-label="أعلى الصفحة">↑</button>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h4>VANESSIA</h4>
+        <p>منصة جزائرية لعرض وبيع جميع الأجهزة الكهرومنزلية وأجهزة المطبخ بأسعار الجملة، مع الدفع عند الاستلام والتوصيل لجميع الولايات.</p>
+        <p style="margin-top:8px">📍 مركز المتجر: الجزائر العاصمة — ✉️ vanessia.dz@gmail.com</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#top">الرئيسية</a></li>
+          <li><a href="#catalog">كل المنتجات</a></li>
+          <li><a href="https://vanessia.shop/" target="_blank" rel="noopener">المتجر الأصلي ↗</a></li>
+          <li><a href="#catalog">الأسعار والصور محدَّثة يوميًا</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>التصنيفات</h4>
+        <ul id="fCats"></ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      © <span id="year"></span> VANESSIA — جميع الحقوق محفوظة. الأسعار والصور مُحدَّثة من متجر vanessia.shop وقد تتغير دون إشعار.
+    </div>
+  </div>
+</footer>
+
+<script src="products.js"></script>
+<script>
+(function () {
+  const DATA = (window.VANESSIA || []).slice();
+  const AR_CAT = {
+    'Electroménager': 'أجهزة كهرومنزلية',
+    'Cuisine': 'أجهزة المطبخ',
+    'Promotion': 'عروض وتخفيضات',
+    'Divers': 'متنوعة',
+    'Outils': 'أدوات',
+    'Santé et Beauté': 'صحة وجمال',
+    'Porte fer': 'أبواب حديدية',
+    'Porte bois rouge': 'أبواب خشبية',
+    'Porte et fenêtre pvc': 'نوافذ وأبواب PVC',
+    'Uncategorized': 'غير مصنف',
+    '': 'بدون تصنيف'
+  };
+  const catName = c => AR_CAT[c] || c;
+
+  const money = n => new Intl.NumberFormat('fr-DZ', { maximumFractionDigits: 0 }).format(n);
+  const priceHTML = p => p.price > 0
+    ? `${money(p.price)} <small>د.ج</small>`
+    : `<small style="font-size:.9rem">السعر عند الاتصال</small>`;
+  const el = id => document.getElementById(id);
+
+  /* ---------- stats ---------- */
+  const catCount = {};
+  DATA.forEach(p => p.cats.forEach(c => { const k = c || ''; catCount[k] = (catCount[k] || 0) + 1; }));
+  const catKeys = Object.keys(catCount).sort((a, b) => catCount[b] - catCount[a]);
+
+  el('stTotal').textContent = money(DATA.length);
+  el('heroCount').textContent = money(DATA.length);
+  el('stNew').textContent = money(DATA.filter(p => p.new).length);
+  el('stSale').textContent = money(DATA.filter(p => p.sale).length);
+  el('total').textContent = money(DATA.length);
+  el('year').textContent = new Date().getFullYear();
+
+  /* ---------- chips ---------- */
+  let activeCat = '__all__';
+  const catsBox = el('cats');
+  const chipHTML = (key, label, n) =>
+    `<button class="chip${key === activeCat ? ' on' : ''}" data-cat="${key.replace(/"/g, '&quot;')}">${label} <span class="n">(${n})</span></button>`;
+
+  const newCount = DATA.filter(p => p.new).length;
+  catsBox.innerHTML = chipHTML('__all__', 'كل المنتجات', DATA.length) +
+    (newCount ? chipHTML('__new__', '🆕 وصل حديثا', newCount) : '') +
+    catKeys.map(k => chipHTML(k, catName(k), catCount[k])).join('');
+
+  catsBox.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    activeCat = b.dataset.cat;
+    [...catsBox.children].forEach(c => c.classList.toggle('on', c.dataset.cat === activeCat));
+    page = 1; render();
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  el('fCats').innerHTML = catKeys.slice(0, 8)
+    .map(k => `<li><a href="#catalog" data-jump="${k.replace(/"/g, '&quot;')}">${catName(k)} (${catCount[k]})</a></li>`).join('');
+  el('fCats').addEventListener('click', e => {
+    const a = e.target.closest('[data-jump]');
+    if (!a) return;
+    activeCat = a.dataset.jump;
+    [...catsBox.children].forEach(c => c.classList.toggle('on', c.dataset.cat === activeCat));
+    page = 1; render();
+  });
+
+  /* ---------- filtering ---------- */
+  const PAGE = 24;
+  let page = 1;
+  let query = '';
+
+  function filtered() {
+    const q = query.trim().toLowerCase();
+    let list = DATA.filter(p => {
+      if (activeCat === '__new__') { if (!p.new) return false; }
+      else if (activeCat !== '__all__' && !p.cats.includes(activeCat)) return false;
+      if (!q) return true;
+      return (p.name + ' ' + p.desc + ' ' + p.cats.join(' ')).toLowerCase().includes(q);
+    });
+    const s = el('sort').value;
+    const key = x => (x.price > 0 ? x.price : Infinity);
+    if (s === 'low') list.sort((a, b) => key(a) - key(b));
+    else if (s === 'high') list.sort((a, b) => b.price - a.price);
+    else if (s === 'save') list.sort((a, b) => ((b.old > b.price ? (b.old - b.price) / b.old : 0) - (a.old > a.price ? (a.old - a.price) / a.old : 0)));
+    else if (s === 'az') list.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+    else list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || b.id - a.id);
+    return list;
+  }
+
+  const FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#eef1f7"/><text x="200" y="205" font-size="60" text-anchor="middle" fill="#94a3b8">V</text></svg>');
+
+  function card(p) {
+    const off = p.price > 0 && p.sale && p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
+    const img = p.img || (p.imgs && p.imgs[0]) || FALLBACK;
+    const cat = p.cats.length ? catName(p.cats[0]) : '';
+    return `
+      <article class="card" data-id="${p.id}">
+        <div class="thumb" data-open="${p.id}">
+          ${off ? `<span class="badge">-${off}%</span>` : (p.new ? `<span class="badge new">جديد 🆕</span>` : '')}
+          ${cat ? `<span class="cat-tag">${cat}</span>` : ''}
+          <img src="${img}" alt="${p.name.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src='${FALLBACK}'">
+        </div>
+        <div class="body">
+          <div class="name" data-open="${p.id}">${p.name}</div>
+          <div class="prices">
+            <span class="now">${priceHTML(p)}</span>
+            ${off ? `<span class="was">${money(p.old)} د.ج</span>` : ''}
+          </div>
+          <div class="actions">
+            <button class="a-view" data-open="${p.id}">التفاصيل</button>
+            <a class="a-buy" href="${p.url}" target="_blank" rel="noopener">اطلب الآن ↗</a>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function render() {
+    const list = filtered();
+    const slice = list.slice(0, page * PAGE);
+    el('grid').innerHTML = slice.map(card).join('');
+    el('shown').textContent = money(slice.length);
+    el('total').textContent = money(list.length);
+    el('empty').style.display = list.length ? 'none' : 'block';
+    el('moreBtn').style.display = slice.length < list.length ? '' : 'none';
+  }
+
+  el('moreBtn').addEventListener('click', () => { page++; render(); });
+  el('sort').addEventListener('change', () => { page = 1; render(); });
+
+  let t;
+  el('q').addEventListener('input', e => {
+    clearTimeout(t);
+    t = setTimeout(() => { query = e.target.value; page = 1; render(); }, 180);
+  });
+
+  /* ---------- modal ---------- */
+  const overlay = el('overlay');
+  function openModal(id) {
+    const p = DATA.find(x => x.id === id);
+    if (!p) return;
+    const imgs = (p.imgs && p.imgs.length ? p.imgs : [p.img]).filter(Boolean);
+    el('mImg').src = imgs[0];
+    el('mImg').alt = p.name;
+    el('mThumbs').innerHTML = imgs.map((u, i) =>
+      `<img src="${u}" class="${i === 0 ? 'on' : ''}" data-src="${u}" alt="">`).join('');
+    el('mCats').innerHTML = (p.new ? '<span>🆕 وصل حديثاً</span>' : '') +
+      (p.cats.length ? p.cats.map(c => `<span>${catName(c)}</span>`).join('') : '<span>جهاز كهرومنزلي</span>');
+    el('mName').textContent = p.name;
+    el('mPrice').textContent = p.price > 0 ? money(p.price) + ' د.ج' : 'السعر عند الاتصال';
+    const hasDeal = p.price > 0 && p.sale && p.old > p.price;
+    el('mOld').textContent = hasDeal ? money(p.old) + ' د.ج' : '';
+    const save = el('mSave');
+    if (hasDeal) {
+      save.style.display = '';
+      save.textContent = 'وفّر ' + money(p.old - p.price) + ' د.ج (' + Math.round((1 - p.price / p.old) * 100) + '%)';
+    } else { save.style.display = 'none'; save.textContent = ''; }
+    el('mDesc').textContent = p.desc || 'لا توجد تفاصيل إضافية لهذا المنتج.';
+    el('mBuy').href = p.url;
+    overlay.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() { overlay.classList.remove('on'); document.body.style.overflow = ''; }
+
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-open]');
+    if (o) { openModal(+o.dataset.open); return; }
+    if (e.target === overlay) closeModal();
+    const th = e.target.closest('#mThumbs img');
+    if (th) {
+      el('mImg').src = th.dataset.src;
+      [...el('mThumbs').children].forEach(i => i.classList.toggle('on', i === th));
+    }
+  });
+  el('closeBtn').addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  /* ---------- to top ---------- */
+  const toTop = el('toTop');
+  window.addEventListener('scroll', () => toTop.classList.toggle('on', window.scrollY > 500));
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  render();
+})();
+</script>
+</body>
+</html>
