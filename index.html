@@ -258,6 +258,37 @@
   .btn-line:hover { border-color: var(--ink); }
   .note { font-size: .78rem; color: var(--muted); display: flex; gap: 7px; align-items: center; }
 
+  /* ---------- order form ---------- */
+  .modal.order { grid-template-columns: 1fr; width: min(580px, 100%); padding: clamp(20px, 4vw, 30px); }
+  .order-head { display: flex; gap: 14px; align-items: center; margin-bottom: 6px; }
+  .order-head .o-ic {
+    width: 52px; height: 52px; border-radius: 16px; flex-shrink: 0;
+    background: linear-gradient(135deg, #1d4ed8, #0ea5e9); color: #fff;
+    display: grid; place-items: center; font-size: 1.5rem; box-shadow: var(--shadow);
+  }
+  .order-head h3 { font-size: 1.2rem; }
+  .order-head p { font-size: .82rem; color: var(--muted); margin-top: 3px; }
+  .order-form { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+  .order-form label { font-size: .84rem; font-weight: 700; color: #334155; display: flex; flex-direction: column; gap: 6px; }
+  .order-form input, .order-form textarea {
+    padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px;
+    background: #f7f9fd; font-size: .92rem; outline: none; transition: .2s; resize: vertical;
+  }
+  .order-form input:focus, .order-form textarea:focus { border-color: var(--brand); background: #fff; box-shadow: 0 0 0 4px rgba(29,78,216,.1); }
+  .order-form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .order-form .row2 { grid-template-columns: 1fr; } }
+  .o-total { background: #eef4ff; border: 1px dashed #bfd3ff; border-radius: 12px; padding: 10px 14px; font-size: .9rem; }
+  .o-total b { color: var(--brand); font-size: 1.05rem; }
+  .o-submit { width: 100%; padding: 14px; font-size: 1rem; }
+  .o-submit:disabled { opacity: .6; cursor: wait; }
+  .o-status { font-size: .86rem; font-weight: 700; text-align: center; min-height: 1.2em; }
+  .o-status.err { color: var(--danger); }
+  .o-status.ok { color: var(--ok); }
+  .o-done { text-align: center; padding: 26px 10px; }
+  .o-done .big { font-size: 3rem; }
+  .o-done h3 { margin-top: 8px; color: var(--ok); }
+  .o-done p { color: var(--muted); margin-top: 6px; font-size: .9rem; line-height: 1.9; }
+
   /* ---------- footer ---------- */
   footer { margin-top: 60px; background: #0b1226; color: #b9c8ee; padding: 42px 0 26px; }
   .f-grid { display: grid; gap: 26px; grid-template-columns: 1.4fr 1fr 1fr; }
@@ -306,7 +337,8 @@
     <h1>كل الأجهزة الكهرومنزلية <em>بسعر الجملة</em>، في مكان واحد</h1>
     <p>أكثر من <b id="heroCount">353</b> جهاز كهرومنزلي أصلي بجودة عالية: الثلاجات، الغسالات، التلفازات، أجهزة التبريد والتكييف، وأجهزة المطبخ — بأسعار محدَّثة مباشرة من متجر Vanessia، <b>والمنتجات المضافة حديثاً تظهر أولاً</b>.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="#catalog">🛒 تصفّح المنتجات</a>
+      <button class="btn btn-primary" data-order="hero">📦 اطلب جهازك الآن</button>
+      <a class="btn btn-ghost" href="#catalog">🛒 تصفّح المنتجات</a>
       <a class="btn btn-ghost" href="https://vanessia.shop/" target="_blank" rel="noopener">زيارة المتجر الأصلي ↗</a>
     </div>
     <div class="stats">
@@ -368,7 +400,8 @@
       </div>
       <div class="m-desc" id="mDesc"></div>
       <div class="m-actions">
-        <a class="btn btn-primary" id="mBuy" href="#" target="_blank" rel="noopener">🛒 اطلب الآن من Vanessia</a>
+        <button class="btn btn-primary" id="mBuy">🛒 اطلب الآن — يصلك الطلب</button>
+        <a class="btn btn-line" id="mLink" href="#" target="_blank" rel="noopener">↗ صفحة المنتج الأصلي</a>
       </div>
       <div class="note">ℹ️ السعر والصورة مأخوذان من متجر Vanessia — مركزنا في الجزائر العاصمة.</div>
     </div>
@@ -376,6 +409,51 @@
 </div>
 
 <button class="to-top" id="toTop" aria-label="أعلى الصفحة">↑</button>
+
+<!-- order form -->
+<div class="overlay" id="orderOverlay">
+  <div class="modal order" role="dialog" aria-modal="true">
+    <button class="m-close" id="orderClose" aria-label="إغلاق">✕</button>
+    <div class="order-head">
+      <div class="o-ic">📦</div>
+      <div>
+        <h3>إتمام الطلب</h3>
+        <p>املأ المعلومات وسنتصل بك لتأكيد الطلب — الدفع عند الاستلام</p>
+      </div>
+    </div>
+    <form class="order-form" id="orderForm" novalidate>
+      <label>المنتج المطلوب
+        <input type="text" id="oProduct" placeholder="اختر المنتج من الصفحة">
+      </label>
+      <div class="row2">
+        <label>الاسم الكامل *
+          <input type="text" id="oName" required placeholder="مثال: أحمد بن علي">
+        </label>
+        <label>رقم هاتفك *
+          <input type="tel" id="oPhone" required inputmode="tel" placeholder="05 / 06 / 07 ...">
+        </label>
+      </div>
+      <div class="row2">
+        <label>الولاية *
+          <input type="text" id="oWilaya" required placeholder="مثال: الجزائر">
+        </label>
+        <label>الكمية
+          <input type="number" id="oQty" min="1" value="1">
+        </label>
+      </div>
+      <label>العنوان الكامل *
+        <textarea id="oAddress" rows="2" required placeholder="الحي، الشارع، رقم المنزل..."></textarea>
+      </label>
+      <label>ملاحظات إضافية (اختياري)
+        <textarea id="oNotes" rows="2" placeholder="أي تفاصيل تود إضافتها"></textarea>
+      </label>
+      <div class="o-total">السعر الإجمالي التقديري: <b id="oPrice">—</b></div>
+      <button type="submit" class="btn btn-primary o-submit" id="oSubmit">✅ إرسال الطلب</button>
+      <div class="o-status" id="oStatus"></div>
+      <div class="note">🔒 معلوماتك لا تُعرض لأحد — الموقع لا يعرض أي رقم هاتف.</div>
+    </form>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -517,7 +595,7 @@
           </div>
           <div class="actions">
             <button class="a-view" data-open="${p.id}">التفاصيل</button>
-            <a class="a-buy" href="${p.url}" target="_blank" rel="noopener">اطلب الآن ↗</a>
+            <button class="a-buy" data-order="${p.id}">🛒 اطلب الآن</button>
           </div>
         </div>
       </article>`;
@@ -564,16 +642,90 @@
       save.textContent = 'وفّر ' + money(p.old - p.price) + ' د.ج (' + Math.round((1 - p.price / p.old) * 100) + '%)';
     } else { save.style.display = 'none'; save.textContent = ''; }
     el('mDesc').textContent = p.desc || 'لا توجد تفاصيل إضافية لهذا المنتج.';
-    el('mBuy').href = p.url;
+    el('mBuy').dataset.order = p.id;
+    el('mLink').href = p.url;
     overlay.classList.add('on');
     document.body.style.overflow = 'hidden';
   }
   function closeModal() { overlay.classList.remove('on'); document.body.style.overflow = ''; }
 
+  /* ---------- order form ---------- */
+  const orderOverlay = el('orderOverlay');
+  const ORDER_EMAIL = 'mohamrani2006@gmail.com';
+  function orderStatus(msg, cls) { const s = el('oStatus'); s.textContent = msg; s.className = 'o-status ' + (cls || ''); }
+
+  function openOrder(id) {
+    const p = (id && id !== 'hero') ? DATA.find(x => x.id === id) : null;
+    el('orderForm').reset();
+    el('oProduct').value = p ? p.name : '';
+    el('oQty').value = 1;
+    el('oPrice').textContent = p && p.price > 0
+      ? money(p.price) + ' د.ج' + (p.sale && p.old > p.price ? '  (بدلاً من ' + money(p.old) + ' د.ج)' : '')
+      : 'يُحدَّد عند التأكيد';
+    orderStatus('');
+    const btn = el('oSubmit');
+    btn.disabled = false; btn.textContent = '✅ إرسال الطلب';
+    orderOverlay.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeOrder() { orderOverlay.classList.remove('on'); document.body.style.overflow = ''; }
+
+  el('orderClose').addEventListener('click', closeOrder);
+
+  el('orderForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = id => el(id).value.trim();
+    if (!v('oProduct') || !v('oName') || !v('oPhone') || !v('oWilaya') || !v('oAddress')) {
+      orderStatus('⚠️ يرجى ملء جميع الحقول المطلوبة (المعلومات بعلامة * )', 'err');
+      return;
+    }
+    const btn = el('oSubmit');
+    btn.disabled = true; btn.textContent = '⏳ جارٍ إرسال الطلب...';
+    orderStatus('');
+    const payload = {
+      _subject: '🛒 طلب جديد من موقع VANESSIA — ' + v('oProduct'),
+      المنتج: v('oProduct'),
+      الاسم: v('oName'),
+      الهاتف: v('oPhone'),
+      الولاية: v('oWilaya'),
+      العنوان: v('oAddress'),
+      الكمية: v('oQty') || '1',
+      'السعر التقديري': el('oPrice').textContent,
+      ملاحظات: v('oNotes') || '-'
+    };
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + ORDER_EMAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const j = await r.json();
+      if (j.success === 'true' || j.success === true) {
+        el('orderForm').innerHTML =
+          '<div class="o-done"><div class="big">✅</div><h3>تم إرسال طلبك بنجاح!</h3>' +
+          '<p>وصلنا طلبك: <b>' + v('oProduct').replace(/</g, '&lt;') + '</b><br>' +
+          'سنتصل بك على رقمك قريباً لتأكيد الطلب — الدفع عند الاستلام.</p></div>';
+        setTimeout(closeOrder, 4000);
+        return;
+      }
+      throw new Error(j.message || 'send failed');
+    } catch (err) {
+      orderStatus('⚠️ تعذر الإرسال، جرّب مرة أخرى بعد قليل', 'err');
+      btn.disabled = false; btn.textContent = '✅ إرسال الطلب';
+    }
+  });
+
   document.addEventListener('click', e => {
+    const ord = e.target.closest('[data-order]');
+    if (ord) {
+      if (overlay.classList.contains('on')) closeModal();
+      openOrder(ord.dataset.order);
+      return;
+    }
     const o = e.target.closest('[data-open]');
     if (o) { openModal(+o.dataset.open); return; }
     if (e.target === overlay) closeModal();
+    if (e.target === orderOverlay) closeOrder();
     const th = e.target.closest('#mThumbs img');
     if (th) {
       el('mImg').src = th.dataset.src;
@@ -581,7 +733,7 @@
     }
   });
   el('closeBtn').addEventListener('click', closeModal);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeOrder(); } });
 
   /* ---------- to top ---------- */
   const toTop = el('toTop');
