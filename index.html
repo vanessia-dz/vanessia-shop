@@ -659,8 +659,10 @@
   const orderOverlay = el('orderOverlay');
   function orderStatus(msg, cls) { const s = el('oStatus'); s.textContent = msg; s.className = 'o-status ' + (cls || ''); }
 
+  let orderProduct = null;
   function openOrder(id) {
     const p = (id && id !== 'hero') ? DATA.find(x => x.id === id) : null;
+    orderProduct = p || null;
     el('orderForm').reset();
     el('oProduct').value = p ? p.name : '';
     el('oQty').value = 1;
@@ -678,18 +680,74 @@
 
   el('orderClose').addEventListener('click', closeOrder);
 
-  el('orderForm').addEventListener('submit', e => {
+  /* ---------- telegram notify ---------- */
+  const TG_TOKEN = '9013555266:AAFdHbvtA-WMdsDzysqAhhfV-foCeXN8Zkg';
+  const TG_CHAT = 'TG_CHAT_ID';
+
+  function tgEscape(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  async function sendOrderTelegram() {
+    if (!TG_CHAT || TG_CHAT === 'TG_CHAT_ID') return false;
+    const v = id => el(id).value.trim();
+    const lines = [
+      '🛒 <b>طلب جديد من موقع VANESSIA</b>',
+      '',
+      '📦 <b>المنتج:</b> ' + tgEscape(v('oProduct')),
+      '💰 <b>السعر:</b> ' + tgEscape(el('oPrice').textContent),
+      '',
+      '👤 <b>الاسم:</b> ' + tgEscape(v('oName')),
+      '📞 <b>الهاتف:</b> ' + tgEscape(v('oPhone')),
+      '🏙 <b>الولاية:</b> ' + tgEscape(v('oWilaya')),
+      '📍 <b>العنوان:</b> ' + tgEscape(v('oAddress')),
+      '🔢 <b>الكمية:</b> ' + tgEscape(v('oQty') || '1')
+    ];
+    if (v('oNotes')) lines.push('📝 <b>ملاحظات:</b> ' + tgEscape(v('oNotes')));
+    if (orderProduct && orderProduct.url) {
+      lines.push('🔗 <a href="' + tgEscape(orderProduct.url) + '">صفحة المنتج الأصلي</a>');
+    }
+    const caption = lines.join('\n');
+    const img = orderProduct && orderProduct.imgs && orderProduct.imgs[0]
+      ? new URL(orderProduct.imgs[0], location.href).href : '';
+    const api = 'https://api.telegram.org/bot' + TG_TOKEN + '/';
+    const payload = img
+      ? { chat_id: TG_CHAT, photo: img, caption: caption, parse_mode: 'HTML' }
+      : { chat_id: TG_CHAT, text: caption, parse_mode: 'HTML' };
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    try {
+      const r = await fetch(api + (img ? 'sendPhoto' : 'sendMessage'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal
+      });
+      const j = await r.json();
+      return j.ok === true;
+    } catch (e) {
+      return false;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  el('orderForm').addEventListener('submit', async e => {
     const v = id => el(id).value.trim();
     if (!v('oProduct') || !v('oName') || !v('oPhone') || !v('oWilaya') || !v('oAddress')) {
       orderStatus('⚠️ يرجى ملء جميع الحقول المطلوبة (المعلومات بعلامة * )', 'err');
       e.preventDefault();
       return;
     }
+    e.preventDefault();
     el('oSubject').value = '🛒 طلب جديد — ' + v('oProduct');
     const btn = el('oSubmit');
     btn.disabled = true;
     btn.textContent = '⏳ جارٍ إرسال الطلب...';
-    orderStatus('يرجى الانتظار لحظات...', 'ok');
+    orderStatus('📸 جارٍ إرسال الطلب إلى المتجر...', 'ok');
+    try { await sendOrderTelegram(); } catch (err) {}
+    orderStatus('✅ تم إرسال الطلب!', 'ok');
+    el('orderForm').submit();
   });
 
   document.addEventListener('click', e => {
